@@ -183,7 +183,7 @@ def _optimize_frame_scales_numpy_arrays(predictions, matches, keypoints, iters, 
     """optimize_frame_scales_gtsam(solver="numpy") on arrays instead of one Python dict per match: the same filters,
     edge dropping, node freezing, components, anchor choice, log lines and solver inputs in the same order, and the
     unprojection as a batched matmul, which is bit-identical to the per-match 3x3 @ 3 products (checked on recorded
-    CityPark calls). About 10x faster; the per-match Python work was most of the frame-scale cost on the Jetson."""
+    UniParks calls). About 10x faster; the per-match Python work was most of the frame-scale cost on the Jetson."""
     geom = _prepare_geometry(predictions)
     depth, k_inv, r_c2w, t_c2w = geom["depth"], geom["k_inv"], geom["r_c2w"], geom["t_c2w"]
     n = int(geom["n"][0])

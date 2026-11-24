@@ -4,8 +4,11 @@ torch's current stream, so there is no separate device allocator (pycuda / cuda-
 TensorRT 10 builds fp16 through the builder flag; TensorRT >= 11 networks are strongly typed, so an fp16-typed ONNX is used when
 present. Written for the Jetson, where onnxruntime has no CUDA provider; used by the TensorRT backends beside it and usable for any
 other fixed-shape ONNX model."""
-import os, re, time
-import numpy as np, torch
+import os
+import re
+import time
+
+import torch
 
 
 class TrtRunner:

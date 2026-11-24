@@ -161,7 +161,7 @@ class SlamBagData:
         return self._decoded_images[timestamp]
 
     def _decode_bytes(self, timestamp: str) -> np.ndarray:
-        # cv2 (libjpeg-turbo) decodes the same pixels as imageio/Pillow for these JPEGs, ~1.6x faster (verified on the UniPark bags)
+        # cv2 (libjpeg-turbo) decodes the same pixels as imageio/Pillow for these JPEGs, ~1.6x faster (verified on the UniParks bags)
         buf = np.frombuffer(self.compressed_images[timestamp], dtype=np.uint8)
         img = cv2.imdecode(buf, cv2.IMREAD_UNCHANGED)
         if img is None:
@@ -378,7 +378,7 @@ def load_image_folder_and_poses(
 # ---------------------------------------------------------------------------------------------------------------------
 # Bag images + pose file (2026-10-01): the frames come straight from the recording's mcap (read on demand, one message at a
 # time) and the poses from a TUM file at any rate, interpolated to the frame stamps. Removes the need to extract the bag's
-# JPEGs into an image folder (a 1:1 copy, 200 GB for the CityPark Spot sessions) when the trajectory is a VIO / PGO text file.
+# JPEGs into an image folder (a 1:1 copy, 200 GB for the UniParks Spot sessions) when the trajectory is a VIO / PGO text file.
 # ---------------------------------------------------------------------------------------------------------------------
 import functools
 
