@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ScaRF-SLAM: scale-consistent dense reconstruction with feed-forward models and classical visual SLAM (RA-L 2026).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ScaRF-SLAM">
+  <meta property="og:description" content="ScaRF-SLAM: scale-consistent dense reconstruction with feed-forward models and classical visual SLAM (RA-L 2026).">
+  <meta property="og:url" content="https://ori-drs.github.io/ScaRF-SLAM/">
+  <meta property="og:image" content="https://ori-drs.github.io/ScaRF-SLAM/static/img/og_image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ori-drs.github.io/ScaRF-SLAM/">
+  <title>ScaRF-SLAM</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1 class="publication-title"><span class="accent">ScaRF-SLAM</span>: Scale-Consistent Reconstruction with Feed-Forward Models and Classical Visual SLAM</h1>
+    <p class="authors">
+      <span><a href="https://yuhaozhang7.github.io/" target="_blank">Yuhao Zhang</a><sup>1</sup></span>
+      <span><a href="https://yifutao.github.io/" target="_blank">Yifu Tao</a><sup>1</sup></span>
+      <span><a href="https://scholar.google.com/citations?user=ZxXBaswAAAAJ" target="_blank">Frank Dellaert</a><sup>2</sup></span>
+      <span><a href="https://ori.ox.ac.uk/people/maurice-fallon/" target="_blank">Maurice Fallon</a><sup>1</sup></span>
+    </p>
+    <p class="affiliations">
+      <span><sup>1</sup><img class="aff-logo" src="static/logos/oxford.png" alt="">University of Oxford</span>
+      <span><sup>2</sup><img class="aff-logo" src="static/logos/gatech.png" alt="">Georgia Institute of Technology</span>
+    </p>
+    <p class="venue">IEEE Robotics and Automation Letters (RA-L) 2026</p>
+
+    <nav class="links" aria-label="Resources">
+      <a class="button" href="https://arxiv.org/abs/2606.00307" target="_blank"><svg class="btn-icon" viewBox="0 -444 448 508" aria-hidden="true"><path fill="currentColor" transform="scale(1,-1)" d="M62 440Q66 440 70.5 437.5Q75 435 77 432L79 430L219 296L320 388Q328 396 338 396Q340 396 341 396Q357 392 365 378Q370 366 358 350H357L270 247L295 222Q308 211 308.0 193.5Q308 176 295 164L272 143L401 -12Q411 -22 407 -36Q403 -50 389 -55Q385 -56 382 -56Q371 -56 363 -48L217 91L122 3Q116 -5 106 -5Q91 -5 85 9Q80 23 92 36L172 134L143 161Q129 176 129.5 195.0Q130 214 145 229L170 252Q59 386 48 402Q37 417 41 427Q47 440 62 440ZM338 389Q330 388 325 382L224 291L265 252L352 354Q361 367 358 375Q352 385 341 389Q339 389 338 389ZM175 247 150 224Q137 211 136.5 195.5Q136 180 148 167L368 -43Q374 -48 382 -49Q384 -49 387 -48Q397 -44 400 -34Q403 -26 395 -17Z"/></svg>arXiv</a>
+      <a class="button" href="https://ieeexplore.ieee.org/document/11685340" target="_blank"><svg class="btn-icon" viewBox="0 8.45 7.1 7.1" aria-hidden="true"><clipPath id="ieee-diamond"><polygon points="3.55,8.45 7.1,12 3.55,15.55 0,12"/></clipPath><g clip-path="url(#ieee-diamond)"><path fill="currentColor" d="M4.74 14.973h-.05v-.064h.04c.022 0 .051.002.051.03 0 .028-.015.034-.04.034zm.101-.03c0-.06-.04-.079-.109-.079h-.099v.265h.057v-.111h.027l.061.111h.068l-.069-.116c.036-.003.064-.02.064-.07zm-.11.243c-.098 0-.176-.076-.176-.19 0-.113.078-.188.176-.188.095 0 .177.075.177.188 0 .114-.082.19-.177.19zm-.247-.19c0 .156.116.247.247.247.13 0 .247-.09.247-.247a.238.238 0 0 0-.247-.246.239.239 0 0 0-.247.246zM3.35 12.61c-.02.374-.025.72-.052 1.096.148.013.315.026.473.003l-.047-1.046-.009-.05c-.12.005-.234.01-.365-.003zm-.926-1.051c-.182.091-.45.23-.421.48.04.136.187.224.304.28.647.286 1.506.295 2.19.083.168-.065.395-.16.426-.366-.002-.171-.183-.279-.313-.344v-.008a.575.575 0 0 1 .144-.039v-.004c-.228-.041-.45-.101-.671-.16.043.097.073.2.109.301.067-.021.135-.038.207-.047.117.045.284.11.3.256.014.137-.136.204-.23.26-.501.181-1.065.2-1.588.06-.144-.045-.353-.103-.37-.287.102-.242.367-.292.588-.351-.114-.073-.23-.138-.34-.22-.119.007-.227.059-.335.106zm1.107-1.46l-.064.208-.326.932c.082.008.183 0 .263.008v.008l-.048 1.054.008.01c.104.01.234.016.34-.002V12.3l-.042-1.022.006-.035.286-.004a46.727 46.727 0 0 1-.414-1.14zm-.15-.469c.239-.163.453.065.639.195.717.578 1.393 1.238 1.909 1.984.065.096.094.246.036.355-.134.223-.314.426-.485.633v.011c-.426.454-.876.92-1.363 1.305-.237.144-.455.46-.761.264a11.007 11.007 0 0 1-1.927-1.82c-.096-.149-.246-.271-.312-.44-.093-.23.112-.394.229-.566.576-.71 1.291-1.407 2.034-1.92zm.6-.678l-.266-.376c-.032-.02-.073-.052-.108-.062-.079-.034-.163.007-.227.056l-.48.624c-.769.953-1.68 1.843-2.673 2.525-.079.061-.195.121-.22.222-.026.091.022.166.078.223a13.061 13.061 0 0 1 2.234 1.94c.12.127.217.252.335.37.198.265.43.53.613.813.057.06.066.158.156.187.07.024.156.04.223 0l.066-.067a13.269 13.269 0 0 1 3.034-3.06c.117-.103.34-.142.343-.336a.308.308 0 0 0-.137-.226l-.02-.003c-.6-.408-1.159-.87-1.686-1.394l-.582-.609a16.595 16.595 0 0 1-.684-.827zm.039.672c.206.157.42.336.61.518l.034.02a10.122 10.122 0 0 1 1.405 1.592c.065.1.122.212.086.343-.133.332-.403.597-.639.887-.51.55-1.05 1.081-1.652 1.506-.122.086-.287.166-.433.097-.444-.232-.818-.613-1.207-.96-.45-.417-.902-.904-1.244-1.413a.417.417 0 0 1-.064-.253c.044-.176.165-.32.279-.469.403-.514.897-1.002 1.397-1.447.011-.012.032-.036.05-.047.215-.186.428-.35.652-.511.234-.182.529-.031.726.137zm15.942-.197H24v1.028h-2.569v1.094h2.364v1.028H21.43V13.7H24v1.028h-4.038zm-4.859 0h4.037v1.028h-2.57v1.094h2.363v1.028H16.57V13.7h2.569v1.028h-4.037zm-4.86 0h4.037v1.028h-2.57v1.094h2.365v1.028H11.71V13.7h2.57v1.028h-4.038zm-2.24 0h1.469v5.301H8.004Z"/></g></svg>IEEE</a>
+      <a class="button" href="https://www.youtube.com/watch?v=t1JDXg-N25U" target="_blank"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>YouTube</a>
+      <a class="button" href="https://www.bilibili.com/video/BV1EGVz6yESn/" target="_blank"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 2.3a1 1 0 0 1 1.4 0L11 4.6h2l2.4-2.3a1 1 0 1 1 1.4 1.4l-.9.9H19a4 4 0 0 1 4 4v8.2a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8.6a4 4 0 0 1 4-4h3.1l-.9-.9a1 1 0 0 1 0-1.4zM5 7a1.6 1.6 0 0 0-1.6 1.6v8.2A1.6 1.6 0 0 0 5 18.4h14a1.6 1.6 0 0 0 1.6-1.6V8.6A1.6 1.6 0 0 0 19 7zm3 3.4a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 1 1-2.4 0v-1.6A1.2 1.2 0 0 1 8 10.4zm8 0a1.2 1.2 0 0 1 1.2 1.2v1.6a1.2 1.2 0 1 1-2.4 0v-1.6a1.2 1.2 0 0 1 1.2-1.2z"/></svg>Bilibili</a>
+      <a class="button" href="https://github.com/ori-drs/ScaRF-SLAM" target="_blank"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>Code</a>
+      <a class="button" href="https://drive.google.com/drive/folders/1yYc3ctsetFZquQLp0JlV6gAeFr_35No8" target="_blank"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C7 2 3 3.6 3 5.5v13C3 20.4 7 22 12 22s9-1.6 9-3.5v-13C21 3.6 17 2 12 2zm0 2c4.2 0 7 1.2 7 1.5S16.2 7 12 7 5 5.8 5 5.5 7.8 4 12 4zM5 8.2C6.7 8.8 9.2 9.2 12 9.2s5.3-.4 7-1v3.3c0 .3-2.8 1.5-7 1.5s-7-1.2-7-1.5zm0 6c1.7.6 4.2 1 7 1s5.3-.4 7-1v4.3c0 .3-2.8 1.5-7 1.5s-7-1.2-7-1.5z"/></svg>Dataset</a>
+    </nav>
+  </div>
+</header>
+
+<section class="teaser" id="model">
+  <div class="container">
+    <div class="viewer" data-models="static/models/models.json"></div>
+    <p class="caption">ScaRF-SLAM reconstructions of the five ScaRF sequences, from monocular fisheye images on ground-truth poses, and of KITTI&nbsp;00 and 05 outdoors. <strong>Drag to look around</strong>; <em>Ground truth</em> overlays the LiDAR scan in green. <span data-model-caption></span></p>
+  </div>
+</section>
+
+<section class="section is-light">
+  <div class="container narrow">
+    <h2>Overview</h2>
+    <p>Recent works have explored unifying SLAM with geometric foundation models (GFMs). However, directly using GFM predictions for tracking is highly sensitive to model capability and uncertainty, as geometric inaccuracies in the predictions can adversely affect pose estimation. To address this limitation, we propose <strong>ScaRF-SLAM</strong>, a decoupled framework that integrates classical feature-based SLAM with GFMs, which achieves higher quality and more consistent dense reconstruction. In brief, we use classical visual SLAM for robust low-latency tracking and use GFMs exclusively for mapping. By anchoring mapping to poses produced by the SLAM module and optimizing across depth scales, the proposed design avoids propagating inaccuracies from GFM predictions into pose estimation while imposing geometric constraints on the reconstruction.</p>
+    <p>The system builds submaps from multiple posed keyframes and enforces scale consistency via lightweight frame and submap scale optimization. It also performs projection-based point cloud fusion within each submap, and updates submaps online to reflect trajectory updates from the feature-based SLAM. To evaluate tracking and reconstruction, we introduce a loop-rich, building-scale indoor dataset with accurate sensor trajectories and LiDAR ground truth. Experiments show that our approach achieves superior trajectory accuracy while improving reconstruction precision by 10%&ndash;20% over existing methods, with about 2&nbsp;cm reconstruction error per 10&nbsp;m chunk on the building-scale dataset. On large-scale outdoor datasets, it attains 10&nbsp;cm error per 30&nbsp;m chunk.</p>
+    <p>The framework works with any RGB-based SLAM configuration&mdash;monocular, stereo or multi-camera, with or without inertial sensing. <strong>You can take your classical visual SLAM system and wrap ScaRF-SLAM around it</strong>, for example <a href="https://github.com/rpng/open_vins/" target="_blank">OpenVINS</a>, <a href="https://github.com/UZ-SLAMLab/ORB_SLAM3" target="_blank">ORB-SLAM3</a> or <a href="https://github.com/MAVIS-SLAM/OpenMAVIS" target="_blank">OpenMAVIS</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container">
+    <h2>Method</h2>
+    <p class="caption lead">Classical SLAM tracks the camera; a geometric foundation model (GFM) only predicts depth. <strong>Click a block</strong> to see how it works. The images are from one real run: the depth is Depth Anything&nbsp;3 on six keyframes with their SLAM poses.</p>
+    <figure class="stage-figure" style="margin-top:0">
+      <div class="diagram"><svg class="pipeline" viewBox="0 0 1000 418" role="group" aria-label="The ScaRF-SLAM pipeline"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c6470"/></marker></defs><rect x="0" y="0" width="770" height="186" rx="14" class="lane a"/><text x="16" y="24" class="lane-t a">TRACKING · at camera rate</text><rect x="0" y="206" width="770" height="212" rx="14" class="lane b"/><text x="104" y="230" class="lane-t b">DENSE MAPPING · asynchronous</text><clipPath id="fc0"><circle cx="66" cy="86" r="44"/></clipPath><circle cx="66" cy="86" r="46" class="card"/><image href="static/img/method/fish0.jpg" x="22" y="42" width="88" height="88" clip-path="url(#fc0)"/><clipPath id="fc1"><circle cx="81" cy="92" r="44"/></clipPath><circle cx="81" cy="92" r="46" class="card"/><image href="static/img/method/fish1.jpg" x="37" y="48" width="88" height="88" clip-path="url(#fc1)"/><clipPath id="fc2"><circle cx="96" cy="98" r="44"/></clipPath><circle cx="96" cy="98" r="46" class="card"/><image href="static/img/method/fish2.jpg" x="52" y="54" width="88" height="88" clip-path="url(#fc2)"/><clipPath id="fc3"><circle cx="111" cy="104" r="44"/></clipPath><circle cx="111" cy="104" r="46" class="card"/><image href="static/img/method/fish3.jpg" x="67" y="60" width="88" height="88" clip-path="url(#fc3)"/><clipPath id="fc4"><circle cx="126" cy="110" r="44"/></clipPath><circle cx="126" cy="110" r="46" class="card"/><image href="static/img/method/fish4.jpg" x="82" y="66" width="88" height="88" clip-path="url(#fc4)"/><text x="96.0" y="176" class="cap">Fisheye video</text><g class="stage trk" data-stage="slam" role="button" tabindex="0" aria-pressed="true" aria-label="Classical visual SLAM"><rect class="box" x="214" y="44" width="218" height="110" rx="10"/><text x="228" y="69" class="t l">Classical visual SLAM</text><text x="228" y="94" class="s l">feature tracking,</text><text x="228" y="110" class="s l">fisheye, multi-camera,</text><text x="228" y="126" class="s l">± IMU</text><text x="228" y="143" class="s l i">e.g. OpenVINS, ORB-SLAM3</text><polyline points="387.8,115.4 387.5,115.2 387.2,114.7 386.5,114.6 385.5,115.0 385.1,115.8 385.1,116.9 385.2,118.0 385.6,119.0 386.5,119.9 387.7,120.8 388.9,121.8 390.7,122.2 392.9,122.4 395.3,122.7 397.8,122.8 400.3,123.1 402.8,123.3 405.2,123.3 407.6,123.3 409.8,122.9 412.1,122.1 414.1,120.9 415.7,119.2 417.1,117.3 418.0,115.2 418.6,113.0 419.3,110.8 419.6,108.6 420.0,106.5 419.9,104.5 419.2,102.9 418.1,101.4 416.5,100.5 414.6,99.9 412.3,99.6 409.8,99.5 407.4,99.5 404.9,99.4 402.5,99.4 400.1,99.4 397.6,99.6 395.0,99.6 392.5,99.7 390.0,99.7 387.7,99.5 385.6,99.1 383.7,98.4 382.1,97.3 380.9,96.0 380.2,94.2 379.6,92.2 378.9,90.1 378.2,87.7 377.6,85.4 377.2,83.1 376.4,80.5 375.5,78.5 375.0,76.7 374.8,75.2 374.6,74.0 375.0,74.1 375.1,75.0 374.8,76.3 374.3,77.8 373.7,79.5 373.7,81.3 373.6,82.9 372.8,84.4 371.7,85.5 370.3,86.3 368.4,86.4 366.4,86.3 364.6,85.6 363.4,84.5 362.4,83.2 361.7,81.6 361.4,79.8 361.5,78.0 361.5,76.3 361.3,75.4 360.8,75.1 360.5,75.6 360.6,76.5 360.9,77.9 361.1,79.5 361.4,81.0 362.5,82.5 364.0,83.7 365.8,84.8 367.7,85.4 369.8,86.1 371.9,86.5 373.9,87.1 375.6,88.2 377.2,89.7 378.5,91.6 379.5,93.7 380.2,95.8 380.5,98.2 380.9,100.6 381.2,103.0 381.6,105.4 382.0,107.8 382.3,110.2 382.9,112.4 383.6,114.6 384.5,116.5 385.9,118.2 387.5,119.7 389.2,120.7 391.3,121.6 393.4,122.3 395.6,122.5 398.0,122.8 400.4,123.0 402.9,123.1 405.2,123.3 407.6,123.3 410.0,123.3 412.2,122.8 414.1,121.6 415.9,120.0 417.1,118.1 418.2,115.9 419.2,113.7 419.6,111.2 420.0,108.7 419.9,106.3 419.3,103.9 418.4,101.9 416.6,100.6 414.6,99.7 412.2,99.3 409.8,99.3 407.3,99.1 404.8,99.3 402.2,99.3 399.7,99.3 397.1,99.3 394.6,99.3 392.0,99.5 389.6,99.6 387.2,99.4 385.1,99.0 383.1,98.1 381.5,96.9 380.5,95.2 380.0,93.4 379.6,91.3 379.1,89.4 377.9,87.7 376.4,86.6 374.7,86.2 372.7,86.3 370.5,86.2 368.3,86.0 366.3,85.2 364.5,83.9 362.9,82.6 361.4,81.1 360.4,79.8 360.0,78.6 360.4,77.6 361.2,77.0 361.9,77.2 362.0,78.1 362.2,79.6 362.9,81.3 363.7,82.6 364.8,83.9 366.4,84.6 368.2,85.0 370.0,85.6 371.8,86.2 373.7,87.0 375.5,88.1 377.0,89.4 378.2,91.1 379.2,93.1 379.9,95.1 380.3,97.3 380.6,99.7 380.9,102.0 381.4,104.4 382.1,106.4 383.5,108.3 384.8,109.8 386.1,111.4 387.0,113.0 387.5,114.3 387.8,114.8 387.7,115.2 387.7,115.3 387.8,115.4 388.0,115.4 388.0,115.4 387.9,115.3 387.8,115.3 387.8,115.3" class="traj"/></g><path class="arr" d="M176,98 L208,98" marker-end="url(#ah)"/><g class="stage out" data-stage="update" role="button" tabindex="0" aria-pressed="false" aria-label="Global map update"><rect class="box" x="594" y="62" width="160" height="72" rx="10"/><text x="674.0" y="87" class="t">Global map update</text><text x="674.0" y="107" class="s">re-anchor submaps,</text><text x="674.0" y="123" class="s">global scale opt.</text></g><path class="arr" d="M432,92 L588,92" marker-end="url(#ah)"/><text x="513.0" y="84" class="lbl" text-anchor="middle">loop-closed trajectory</text><image href="static/img/method/map.webp" x="790" y="96" width="210" height="222" preserveAspectRatio="xMidYMid meet"/><text x="895.0" y="344" class="cap">Dense, consistent map</text><path class="arr" d="M754,98.0 C794,98.0 850,98.0 868,130" marker-end="url(#ah)"/><path class="arr" d="M248,154 L248,196 L62,196 L62,268" marker-end="url(#ah)"/><text x="256" y="192" class="lbl" text-anchor="start">posed keyframes</text><rect x="14" y="274" width="84" height="64" rx="4" class="card"/><image href="static/img/method/kf0.jpg" x="16" y="276" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><rect x="20" y="280" width="84" height="64" rx="4" class="card"/><image href="static/img/method/kf1.jpg" x="22" y="282" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><rect x="26" y="286" width="84" height="64" rx="4" class="card"/><image href="static/img/method/kf2.jpg" x="28" y="288" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><text x="62.0" y="370" class="cap">Rectified keyframes</text><path class="arr" d="M111,312 L135,312" marker-end="url(#ah)"/><g class="stage map" data-stage="gfm" role="button" tabindex="0" aria-pressed="false" aria-label="GFM"><rect class="box" x="140" y="270" width="80" height="84" rx="10"/><text x="180.0" y="295" class="t">GFM</text><text x="180.0" y="315" class="s">depth from</text><text x="180.0" y="331" class="s">posed batch</text></g><path class="arr" d="M223,312 L247,312" marker-end="url(#ah)"/><rect x="250" y="274" width="84" height="64" rx="4" class="card"/><image href="static/img/method/depth0.jpg" x="252" y="276" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><rect x="256" y="280" width="84" height="64" rx="4" class="card"/><image href="static/img/method/depth1.jpg" x="258" y="282" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><rect x="262" y="286" width="84" height="64" rx="4" class="card"/><image href="static/img/method/depth2.jpg" x="264" y="288" width="80" height="60" preserveAspectRatio="xMidYMid slice"/><text x="298.0" y="370" class="cap">Depth</text><path class="arr" d="M347,312 L371,312" marker-end="url(#ah)"/><g class="stage map" data-stage="frame" role="button" tabindex="0" aria-pressed="false" aria-label="Frame scale"><rect class="box" x="376" y="270" width="96" height="84" rx="10"/><text x="424.0" y="295" class="t">Frame scale</text><text x="424.0" y="315" class="s">correction</text><text x="424.0" y="331" class="s">&amp; fusion</text></g><path class="arr" d="M475,312 L499,312" marker-end="url(#ah)"/><rect x="502" y="274.0" width="100" height="76" rx="4" class="card"/><image href="static/img/method/submap.jpg" x="504" y="276.0" width="96" height="72" preserveAspectRatio="xMidYMid slice"/><text x="552.0" y="370" class="cap">Submap</text><path class="arr" d="M603,312 L627,312" marker-end="url(#ah)"/><g class="stage map" data-stage="submap" role="button" tabindex="0" aria-pressed="false" aria-label="Submap scale"><rect class="box" x="632" y="270" width="122" height="84" rx="10"/><text x="693.0" y="295" class="t">Submap scale</text><text x="693.0" y="315" class="s">correction</text><text x="693.0" y="331" class="s">(sliding window)</text></g><path class="arr" d="M693.0,270 L693.0,140" marker-end="url(#ah)"/><text x="685.0" y="200" class="lbl" text-anchor="end">scaled submaps</text></svg></div>
+      <div class="stage-panel">
+        <div data-stage="slam" class="is-on">
+          <div><h3>SLAM system &amp; keyframes</h3><p>A classical feature-based SLAM system (e.g. OpenVINS or ORB-SLAM3) tracks the camera at high rate and low latency, with fisheye, multi-camera or inertial input. Mapping keyframes are chosen from the SLAM poses with an adaptive baseline: wider in open spaces, narrower in confined ones.</p></div>
+          <img src="static/img/kf_selection.jpg" alt="Adaptive keyframe selection" loading="lazy">
+        </div>
+        <div data-stage="gfm" class="no-img">
+          <div><h3>Geometric foundation model</h3><p>A batch of recent posed keyframes is rectified to pinhole images and passed to a GFM (Depth Anything&nbsp;3), together with the SLAM poses as priors. The GFM is used only for dense depth and confidence, never for tracking, so errors in its predictions cannot corrupt the trajectory. Each batch becomes a submap.</p></div>
+        </div>
+        <div data-stage="frame">
+          <div><h3>Frame scale correction &amp; fusion</h3><p>Within a submap, one scale per frame is optimized so that LightGlue matches between frames meet in 3D, with the poses held fixed to SLAM. Points that project onto each other are then fused by confidence-weighted averaging, which keeps the map light and less noisy.</p></div>
+          <div><img src="static/img/frm_opt.jpg" alt="Frame-level scale optimization" loading="lazy"><img src="static/img/pts_fus.jpg" alt="Point cloud fusion" loading="lazy" style="margin-top:10px"></div>
+        </div>
+        <div data-stage="submap" class="no-img">
+          <div><h3>Submap scale correction</h3><p>Consecutive submaps share one frame, which gives matched points between them. A scale per submap is optimized over a sliding window of recent submaps; the wider baseline between submaps makes scale better observable than within one.</p></div>
+        </div>
+        <div data-stage="update" class="no-img">
+          <div><h3>Global map update</h3><p>When the SLAM system closes a loop and corrects its trajectory, every submap is moved with the pose it is anchored to, loop-closure frames add edges between submaps, and the submap scales are optimized globally, so the live map stays consistent.</p></div>
+        </div>
+      </div>
+    </figure>
+    <script>
+      (() => {
+        const fig = document.querySelector('.stage-figure');
+        const stages = [...fig.querySelectorAll('.stage')], panels = [...fig.querySelectorAll('.stage-panel > div')];
+        const show = (b) => {
+          stages.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          panels.forEach((p) => p.classList.toggle('is-on', p.dataset.stage === b.dataset.stage));
+        };
+        stages.forEach((b) => {
+          b.addEventListener('click', () => show(b));
+          b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(b); } });
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+<section class="section is-light" id="demos">
+  <div class="container">
+    <h2>In Action</h2>
+    <div class="demo-grid">
+      <figure><video src="static/video/slam_demo.mp4" poster="static/video/slam_demo.jpg" muted loop playsinline preload="none"></video><figcaption>Online reconstruction with a monocular fisheye camera.</figcaption></figure>
+      <figure><video src="static/video/robot_demo.mp4" poster="static/video/robot_demo.jpg" muted loop playsinline preload="none"></video><figcaption>On a legged robot, with front and rear fisheye cameras.</figcaption></figure>
+      <figure><video src="static/video/walk_demo.mp4" poster="static/video/walk_demo.jpg" muted loop playsinline preload="none"></video><figcaption>Walking through the reconstruction.</figcaption></figure>
+      <figure><video src="static/video/multi_session_demo.mp4" poster="static/video/multi_session_demo.jpg" muted loop playsinline preload="none"></video><figcaption>Multi-session mapping.</figcaption></figure>
+    </div>
+    <script>
+      // play each clip only while it is on screen; off screen it neither downloads nor decodes
+      (() => {
+        const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+        document.querySelectorAll('.demo-grid video').forEach((v) => io.observe(v));
+      })();
+    </script>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container">
+    <h2>Quantitative Results</h2>
+    <p class="caption lead">Chunk-wise reconstruction quality per sequence on the ScaRF dataset.</p>
+    <div class="picker" role="group" aria-label="Metric" data-tables>
+      <button class="pill" data-show="precision" aria-pressed="true">Precision</button>
+      <button class="pill" data-show="error" aria-pressed="false">Reconstruction error</button>
+      <button class="pill" data-show="recall" aria-pressed="false">Recall</button>
+    </div>
+    <div class="tables">
+<div class="table-scroll" data-table="precision"><table class="metrics"><thead><tr><th>Method</th><th>R01</th><th>R02</th><th>R03</th><th>R04</th><th>R05</th></tr></thead><tbody>
+<tr><td>Scal3R (offline)</td><td>50.32</td><td>41.10</td><td>53.84</td><td>66.64</td><td>55.50</td></tr>
+<tr><td>DA3-Long</td><td>65.64</td><td>50.32</td><td>62.52</td><td>55.46</td><td>56.58</td></tr>
+<tr><td>MASt3R-SLAM</td><td class="failed">Failed</td><td>58.80</td><td>64.01</td><td>54.25</td><td>64.61</td></tr>
+<tr><td>MASt3R-Fusion</td><td>62.97</td><td>48.29</td><td>52.16</td><td>61.53</td><td>54.36</td></tr>
+<tr><td>VGGT-SLAM2</td><td>19.85</td><td>20.19</td><td>23.81</td><td>26.16</td><td>25.78</td></tr>
+<tr><td>VGGT(D)-SLAM2</td><td>60.61</td><td>44.13</td><td>61.18</td><td>64.20</td><td>52.38</td></tr>
+<tr><td>Ours w/o Ext.</td><td class="second">78.64</td><td class="second">76.41</td><td class="second">79.47</td><td class="second">80.50</td><td class="second">81.94</td></tr>
+<tr class="is-ours"><td>Ours</td><td class="best">81.06</td><td class="best">80.44</td><td class="best">81.26</td><td class="best">81.63</td><td class="best">82.90</td></tr>
+</tbody></table></div>
+<div class="table-scroll" data-table="error" hidden><table class="metrics"><thead><tr><th>Method</th><th>R01</th><th>R02</th><th>R03</th><th>R04</th><th>R05</th></tr></thead><tbody>
+<tr><td>Scal3R (offline)</td><td>5.55</td><td>8.86</td><td>5.53</td><td>3.65</td><td>6.61</td></tr>
+<tr><td>DA3-Long</td><td>3.59</td><td>5.82</td><td>3.80</td><td>4.70</td><td>4.81</td></tr>
+<tr><td>MASt3R-SLAM</td><td class="failed">Failed</td><td>4.41</td><td>3.78</td><td>5.36</td><td>3.72</td></tr>
+<tr><td>MASt3R-Fusion</td><td>4.37</td><td>7.23</td><td>5.82</td><td>3.82</td><td>7.81</td></tr>
+<tr><td>VGGT-SLAM2</td><td>17.47</td><td>19.54</td><td>16.86</td><td>15.22</td><td>15.13</td></tr>
+<tr><td>VGGT(D)-SLAM2</td><td>3.91</td><td>6.83</td><td>4.09</td><td>3.39</td><td>5.82</td></tr>
+<tr><td>Ours w/o Ext.</td><td class="second">2.30</td><td class="second">2.42</td><td class="second">2.04</td><td class="second">2.18</td><td class="second">2.10</td></tr>
+<tr class="is-ours"><td>Ours</td><td class="best">2.16</td><td class="best">2.09</td><td class="best">1.98</td><td class="best">1.99</td><td class="best">1.98</td></tr>
+</tbody></table></div>
+<div class="table-scroll" data-table="recall" hidden><table class="metrics"><thead><tr><th>Method</th><th>R01</th><th>R02</th><th>R03</th><th>R04</th><th>R05</th></tr></thead><tbody>
+<tr><td>Scal3R (offline)</td><td>36.94</td><td>34.15</td><td>44.08</td><td>51.87</td><td>49.66</td></tr>
+<tr><td>DA3-Long</td><td>51.84</td><td>38.34</td><td>51.41</td><td>46.28</td><td>51.42</td></tr>
+<tr><td>MASt3R-SLAM</td><td class="failed">Failed</td><td>46.95</td><td>48.73</td><td>38.67</td><td>48.58</td></tr>
+<tr><td>MASt3R-Fusion</td><td>46.77</td><td>36.96</td><td>38.23</td><td>44.52</td><td>41.79</td></tr>
+<tr><td>VGGT-SLAM2</td><td>21.91</td><td>18.25</td><td>18.12</td><td>28.44</td><td>27.77</td></tr>
+<tr><td>VGGT(D)-SLAM2</td><td>40.08</td><td>31.82</td><td>50.12</td><td>52.07</td><td>53.08</td></tr>
+<tr><td>Ours w/o Ext.</td><td class="second">53.97</td><td class="second">50.74</td><td class="second">54.31</td><td class="best">56.71</td><td class="best">57.92</td></tr>
+<tr class="is-ours"><td>Ours</td><td class="best">57.72</td><td class="best">52.04</td><td class="best">55.38</td><td class="second">55.84</td><td class="second">56.24</td></tr>
+</tbody></table></div>
+    </div>
+    <p class="table-note" data-note="precision">Chunk-wise precision (%, &uarr;) with 10&nbsp;m chunks and a 3&nbsp;cm threshold. <em>Ours w/o Ext.</em>: pose inputs to the GFM disabled. Best in bold, second underlined.</p>
+    <p class="table-note" data-note="error" hidden>Chunk-wise reconstruction error (cm, &darr;) with 10&nbsp;m chunks. <em>Ours w/o Ext.</em>: pose inputs to the GFM disabled. Best in bold, second underlined.</p>
+    <p class="table-note" data-note="recall" hidden>Chunk-wise recall (%, &uarr;) with 10&nbsp;m chunks and a 3&nbsp;cm threshold. <em>Ours w/o Ext.</em>: pose inputs to the GFM disabled. Best in bold, second underlined.</p>
+    <script>
+      (() => {
+        const pick = document.querySelector('[data-tables]');
+        pick.addEventListener('click', (e) => {
+          const b = e.target.closest('.pill'); if (!b) return;
+          pick.querySelectorAll('.pill').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          document.querySelectorAll('[data-table]').forEach((t) => { t.hidden = t.dataset.table !== b.dataset.show; });
+          document.querySelectorAll('[data-note]').forEach((t) => { t.hidden = t.dataset.note !== b.dataset.show; });
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+<section class="section is-light">
+  <div class="container narrow">
+    <h2>BibTeX</h2>
+    <pre class="bibtex"><code>@article{zhang2026scarfslam,
+  title   = {{ScaRF-SLAM}: Scale-Consistent Reconstruction with Feed-Forward Models and Classical Visual {SLAM}},
+  author  = {Zhang, Yuhao and Tao, Yifu and Dellaert, Frank and Fallon, Maurice},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {11},
+  number  = {11},
+  pages   = {12519--12526},
+  year    = {2026},
+  doi     = {10.1109/LRA.2026.3732836}
+}</code></pre>
+  </div>
+</section>
+
+<script type="module" src="static/js/viewer.js"></script>
+</body>
+</html>

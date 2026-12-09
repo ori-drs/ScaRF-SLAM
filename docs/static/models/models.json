@@ -1,0 +1,237 @@
+[
+ {
+  "id": "r01",
+  "file": "r01.bin.gz",
+  "n": 1169114,
+  "bytes": 6807236,
+  "min": [
+   -10.1925,
+   -6.8575,
+   -0.0605
+  ],
+  "max": [
+   10.2012,
+   7.3598,
+   7.4541
+  ],
+  "voxel": 0.03,
+  "name": "R01",
+  "caption": "R01 spans two floors. 1.17&nbsp;M points on a 3&nbsp;cm grid (6.8&nbsp;MB).",
+  "gt": {
+   "file": "r01_gt.bin.gz",
+   "n": 2328937,
+   "bytes": 7861731,
+   "min": [
+    -10.3867,
+    -6.9265,
+    -0.5847
+   ],
+   "max": [
+    11.0907,
+    8.2426,
+    8.4537
+   ],
+   "voxel": 0.03,
+   "rgb": false,
+   "caption": "Ground truth: 2.33&nbsp;M points (7.9&nbsp;MB)."
+  },
+  "view": {
+   "az": -107.19,
+   "el": 24.49,
+   "dist": 20.08,
+   "target": [
+    -1.17,
+    0.32,
+    2.5
+   ]
+  }
+ },
+ {
+  "id": "r02",
+  "file": "r02.bin.gz",
+  "n": 1243302,
+  "bytes": 7336586,
+  "min": [
+   -6.2892,
+   -7.3394,
+   -0.0588
+  ],
+  "max": [
+   7.272,
+   7.3542,
+   3.4722
+  ],
+  "voxel": 0.03,
+  "name": "R02",
+  "caption": "1.24&nbsp;M points on a 3&nbsp;cm grid (7.3&nbsp;MB).",
+  "gt": {
+   "file": "r02_gt.bin.gz",
+   "n": 1735546,
+   "bytes": 6275905,
+   "min": [
+    -6.3295,
+    -7.9194,
+    -0.4545
+   ],
+   "max": [
+    8.2719,
+    8.3539,
+    3.5143
+   ],
+   "voxel": 0.03,
+   "rgb": false,
+   "caption": "Ground truth: 1.74&nbsp;M points (6.3&nbsp;MB)."
+  }
+ },
+ {
+  "id": "r03",
+  "file": "r03.bin.gz",
+  "n": 1151606,
+  "bytes": 6876029,
+  "min": [
+   -6.2779,
+   -7.3256,
+   -0.0546
+  ],
+  "max": [
+   7.2221,
+   7.3515,
+   3.449
+  ],
+  "voxel": 0.03,
+  "name": "R03",
+  "caption": "1.15&nbsp;M points on a 3&nbsp;cm grid (6.9&nbsp;MB).",
+  "gt": {
+   "file": "r03_gt.bin.gz",
+   "n": 1704761,
+   "bytes": 6199634,
+   "min": [
+    -6.3205,
+    -8.012,
+    -0.0908
+   ],
+   "max": [
+    8.222,
+    8.3514,
+    3.5173
+   ],
+   "voxel": 0.03,
+   "rgb": false,
+   "caption": "Ground truth: 1.70&nbsp;M points (6.2&nbsp;MB)."
+  }
+ },
+ {
+  "id": "r04",
+  "file": "r04.bin.gz",
+  "n": 1598363,
+  "bytes": 9500919,
+  "min": [
+   -9.966,
+   -7.2394,
+   -0.0555
+  ],
+  "max": [
+   9.9431,
+   7.6069,
+   3.4486
+  ],
+  "voxel": 0.03,
+  "name": "R04",
+  "caption": "1.60&nbsp;M points on a 3&nbsp;cm grid (9.5&nbsp;MB).",
+  "gt": {
+   "file": "r04_gt.bin.gz",
+   "n": 2523494,
+   "bytes": 8974693,
+   "min": [
+    -9.9617,
+    -7.9986,
+    -0.0855
+   ],
+   "max": [
+    9.9617,
+    8.6067,
+    3.5143
+   ],
+   "voxel": 0.03,
+   "rgb": false,
+   "caption": "Ground truth: 2.52&nbsp;M points (9.0&nbsp;MB)."
+  }
+ },
+ {
+  "id": "r05",
+  "file": "r05.bin.gz",
+  "n": 1057715,
+  "bytes": 6073056,
+  "min": [
+   -8.4762,
+   -6.7099,
+   -0.0395
+  ],
+  "max": [
+   8.2594,
+   6.7339,
+   3.8121
+  ],
+  "voxel": 0.03,
+  "name": "R05",
+  "caption": "1.06&nbsp;M points on a 3&nbsp;cm grid (6.1&nbsp;MB).",
+  "gt": {
+   "file": "r05_gt.bin.gz",
+   "n": 1740353,
+   "bytes": 6257711,
+   "min": [
+    -9.3806,
+    -6.6477,
+    -0.4326
+   ],
+   "max": [
+    8.2317,
+    7.2581,
+    3.7788
+   ],
+   "voxel": 0.03,
+   "rgb": false,
+   "caption": "Ground truth: 1.74&nbsp;M points (6.3&nbsp;MB)."
+  }
+ },
+ {
+  "id": "kitti00",
+  "file": "kitti00.bin.gz",
+  "n": 1474246,
+  "bytes": 9105769,
+  "min": [
+   -293.552,
+   -260.2687,
+   -0.5664
+  ],
+  "max": [
+   294.1006,
+   262.4133,
+   10.8014
+  ],
+  "voxel": 0.3,
+  "name": "KITTI 00",
+  "caption": "1.47&nbsp;M points on a 30&nbsp;cm grid (9.1&nbsp;MB).",
+  "view": "top"
+ },
+ {
+  "id": "kitti05",
+  "file": "kitti05.bin.gz",
+  "n": 892131,
+  "bytes": 5566662,
+  "min": [
+   -253.9261,
+   -216.3973,
+   -0.2213
+  ],
+  "max": [
+   258.5836,
+   227.5011,
+   11.4459
+  ],
+  "voxel": 0.3,
+  "name": "KITTI 05",
+  "caption": "0.89&nbsp;M points on a 30&nbsp;cm grid (5.6&nbsp;MB).",
+  "view": "top"
+ }
+]
