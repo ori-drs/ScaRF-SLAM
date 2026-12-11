@@ -1901,33 +1901,49 @@ class ScaRFSLAM():
             da3_id = self.config.get("da3_model", "depth-anything/DA3NESTED-GIANT-LARGE-1.1")
             print(f"[scarf] depth model: {da3_id}")
             self.da3_is_mono = any(k in da3_id.upper() for k in ("MONO", "METRIC"))   # single-view checkpoints: no pose estimation, uniform confidence
-            _ck = (da3_id, str(self.device))
-            _cache = globals().setdefault("_DA3_MODEL_CACHE", {})
-            if _ck not in _cache:  # a long-lived process reuses the weights, saving the ~20 s reload per run
-                _m = None
-                try:  # fast path: construct on the CUDA device (no second copy on the host) and read the safetensors straight into it
-                    import json as _json, torch as _torch
-                    from huggingface_hub import hf_hub_download as _dl
-                    from safetensors.torch import load_file as _lf
-                    _cfg = _json.load(open(_dl(da3_id, "config.json")))
-                    with _torch.device(self.device):
-                        _m = DepthAnything3(model_name=_cfg.get("model_name", da3_id.split("/")[-1].lower()))
-                    _sd = _lf(_dl(da3_id, "model.safetensors"), device=str(self.device))
-                    _m.load_state_dict(_sd, strict=False)  # the checkpoint carries no aux-head weights, as the official loader also allows
-                    _m = _m.eval()
-                except Exception as _e:
-                    print(f"[scarf] fast-load fallback ({type(_e).__name__}: {str(_e)[:80]})")
-                    _m = DepthAnything3.from_pretrained(da3_id).to(device=self.device)
-                _cache[_ck] = _m
-            self.model = _cache[_ck]
             if self.config.get("da3_trt_nested"):
-                # the nested giant with both of its networks as TensorRT engines (scarf_slam/backends/da3_nested_trt.py); the api object keeps
-                # only its pre/post-processing, the torch networks are released
+                # the nested giant with both of its networks as TensorRT engines (scarf_slam/backends/da3_nested_trt.py): the api object
+                # keeps only its pre/post-processing, so its parameters are created on the meta device and no weights are read (no GPU
+                # memory for them). Only the parameters: a `with torch.device("meta")` block fails in DINOv2's constructor (.item()).
+                import json as _json, torch as _torch
+                from huggingface_hub import hf_hub_download as _dl
                 from scarf_slam.backends.da3_nested_trt import DA3NestedTrt
-                import torch as _torch
+                _cfg = _json.load(open(_dl(da3_id, "config.json")))
+                _register = _torch.nn.Module.register_parameter
+                def _register_on_meta(module, name, param):
+                    _register(module, name, param)
+                    if param is not None:
+                        module._parameters[name] = _torch.nn.Parameter(param.to("meta"), requires_grad=param.requires_grad)
+                _torch.nn.Module.register_parameter = _register_on_meta
+                try:
+                    self.model = DepthAnything3(model_name=_cfg.get("model_name", da3_id.split("/")[-1].lower())).eval()
+                finally:
+                    _torch.nn.Module.register_parameter = _register
                 self.model.model = DA3NestedTrt(self.config["da3_trt_nested"], views=int(self.config.get("da3_trt_views", 6)),
-                                             height=int(self.config.get("da3_trt_height", 378)), width=int(self.config.get("da3_trt_width", 504)))
-                _cache.pop(_ck, None); _torch.cuda.empty_cache()
+                                                height=int(self.config.get("da3_trt_height", 378)), width=int(self.config.get("da3_trt_width", 504)))
+            else:
+                _ck = (da3_id, str(self.device))
+                _cache = globals().setdefault("_DA3_MODEL_CACHE", {})
+                if _ck not in _cache:  # a long-lived process reuses the weights, saving the ~20 s reload per run
+                    _m = None
+                    try:  # fast path: construct on the CUDA device and copy the safetensors into it
+                        import json as _json, torch as _torch
+                        from huggingface_hub import hf_hub_download as _dl
+                        from safetensors.torch import load_file as _lf
+                        _cfg = _json.load(open(_dl(da3_id, "config.json")))
+                        with _torch.device(self.device):
+                            _m = DepthAnything3(model_name=_cfg.get("model_name", da3_id.split("/")[-1].lower()))
+                        # read on the host: reading onto the GPU would hold the checkpoint and the parameters there at once (12.7 instead
+                        # of 6.4 GB peak for the nested giant)
+                        _sd = _lf(_dl(da3_id, "model.safetensors"), device="cpu")
+                        _m.load_state_dict(_sd, strict=False)  # the checkpoint carries no aux-head weights, as the official loader also allows
+                        del _sd
+                        _m = _m.eval()
+                    except Exception as _e:
+                        print(f"[scarf] fast-load fallback ({type(_e).__name__}: {str(_e)[:80]})")
+                        _m = DepthAnything3.from_pretrained(da3_id).to(device=self.device)
+                    _cache[_ck] = _m
+                self.model = _cache[_ck]
             if self.config.get("torch_compile", False):
                 # Compile only when requested; warmup batches are slower.
                 compile_mode = self.config.get("torch_compile_mode", "default")
