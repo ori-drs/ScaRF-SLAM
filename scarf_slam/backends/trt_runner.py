@@ -49,7 +49,8 @@ class TrtRunner:
         self.stream.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(self.stream):
             for n, x in zip(self.inputs, xs): self.bufs[n].copy_(x.reshape(self.shapes[n]))
-            self.ctx.execute_async_v3(self.stream.cuda_stream)
+            if not self.ctx.execute_async_v3(self.stream.cuda_stream):   # the outputs would still hold the previous call's results
+                raise RuntimeError(f"TensorRT execution of {os.path.basename(self.engine_path)} failed (see the [TRT] errors above; out of GPU memory?)")
             outs = [self.bufs[n].clone() for n in self.outputs]
         self.stream.synchronize()
         for o in outs: o.record_stream(torch.cuda.current_stream())
