@@ -39,7 +39,7 @@ Example systems: [OpenVINS](https://github.com/rpng/open_vins/), [ORB-SLAM3](htt
 
 ## 📷 ScaRF Dataset
 
-We evaluate ScaRF-SLAM on a real-world dataset collected at the Oxford Robotics Institute (ORI) with accurate ground-truth camera trajectories and LiDAR point clouds for quantitative evaluation ([download link](https://drive.google.com/drive/folders/1yYc3ctsetFZquQLp0JlV6gAeFr_35No8)).
+We evaluate ScaRF-SLAM on a real-world dataset collected at the Oxford Robotics Institute (ORI) with accurate ground-truth camera trajectories and LiDAR point clouds for quantitative evaluation. Each sequence includes **multiple revisits** to the same regions, challenging the evaluated methods to produce globally consistent dense reconstructions ([download link](https://drive.google.com/drive/folders/1yYc3ctsetFZquQLp0JlV6gAeFr_35No8)).
 
 <div align="center">
   <img src="media/dataset.jpg" alt="ScaRF-SLAM dataset overview" width="99%">
